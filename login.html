@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Synergy Wallet - Login</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9fafb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: #fff;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 360px;
+    }
+    h2 {
+      margin-top: 0;
+      text-align: center;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 8px;
+      background: #111827;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #1f2937;
+    }
+    .switch {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 14px;
+      color: #555;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2 id="form-title">Login</h2>
+    <input type="email" id="email" placeholder="Email" />
+    <input type="password" id="password" placeholder="Password" />
+    <button id="submitBtn">Login</button>
+    <div class="switch" id="toggle">Don't have an account? Sign up</div>
+    <p id="message" style="color:red; font-size:14px; text-align:center;"></p>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
+
+    // Your config
+    const firebaseConfig = {
+      apiKey: "AIzaSyA73gKwxxCGBLoAsPtip8jmLAFj75funtI",
+      authDomain: "synergy-5d53b.firebaseapp.com",
+      databaseURL: "https://synergy-5d53b-default-rtdb.firebaseio.com",
+      projectId: "synergy-5d53b",
+      storageBucket: "synergy-5d53b.firebasestorage.app",
+      messagingSenderId: "719202441181",
+      appId: "1:719202441181:web:0001b429c841a590a3c834",
+      measurementId: "G-CQ47TRQYDN"
+    };
+
+    // Init Firebase
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    // UI elements
+    const email = document.getElementById("email");
+    const password = document.getElementById("password");
+    const submitBtn = document.getElementById("submitBtn");
+    const toggle = document.getElementById("toggle");
+    const message = document.getElementById("message");
+    const formTitle = document.getElementById("form-title");
+
+    let isLogin = true;
+
+    toggle.addEventListener("click", () => {
+      isLogin = !isLogin;
+      formTitle.textContent = isLogin ? "Login" : "Sign Up";
+      submitBtn.textContent = isLogin ? "Login" : "Sign Up";
+      toggle.textContent = isLogin
+        ? "Don't have an account? Sign up"
+        : "Already have an account? Login";
+      message.textContent = "";
+    });
+
+    submitBtn.addEventListener("click", async () => {
+      const emailVal = email.value;
+      const passVal = password.value;
+      message.textContent = "";
+
+      try {
+        if (isLogin) {
+          await signInWithEmailAndPassword(auth, emailVal, passVal);
+        } else {
+          await createUserWithEmailAndPassword(auth, emailVal, passVal);
+        }
+      } catch (err) {
+        message.textContent = err.message;
+      }
+    });
+
+    // Watch for login state
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        // Redirect to wallet page
+        window.location.href = "wallet.html";
+      }
+    });
+  </script>
+</body>
+</html>

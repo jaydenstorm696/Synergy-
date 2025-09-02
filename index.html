@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+  <meta http-equiv="CONTENT-TYPE" content="text/html; charset=UTF-8">
+  <link rel="stylesheet" href="styles/style.css"/>
+  <title>Hello, World!</title>
+</head>
+<body>
+  <h1>
+    Hello, World!
+  </h1>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+
+		<title>Register</title>
+
+
+
+		<style type="text/css">
+			
+			@media screen and (min-width: 200px){
+
+
+				*{
+					padding: 0;
+					margin: 0;
+					list-style-type: none;
+
+				}
+
+				html{
+					font-family: arial, helvetica, sans-serif;
+				}
+
+
+
+				
+
+
+				.body_overlay{
+					bottom: 0; top: 0; left: 0; right: 0;	
+					z-index: 3;
+					width: 100%;
+					opacity: 0;
+					display: none;
+					background-color: black;
+					position: absolute;
+				}
+
+
+				.alert_wrapper{
+			width: 85%;
+			z-index: 6;
+			padding: 30px;
+			box-sizing: border-box;
+			background-color: white;
+			position: absolute;
+			top: 30%;
+			left: 7.5%;
+		}
+
+
+		.alert_wrapper i{
+			font-size: 4rem;
+			text-align: center;
+			display: block;
+		}
+		.fa-circle-exclamation{	
+			color: red;
+		}
+		.fa-circle-check{
+			color: rgb(0, 130, 80);
+		}
+
+
+		.alert_wrapper p{
+			margin-top: 20px;
+			text-align: center;
+			font-size: 1.3rem;
+			line-height: 1.7;
+		}
+
+
+		.alert_wrapper button{
+			display: block;
+			margin: 20px auto 0 auto;
+			background-color: rgb(0, 50, 100);
+			border: none;
+			width: 80px;
+			padding: 10px 8px;
+			color: white;
+			
+		}
+
+
+
+
+
+				main{
+					padding-bottom: 20px;
+				}
+
+				
+
+
+				.site_logo_in_login{
+					font-size: 1.6rem;
+					font-family: 'Montserrat', sans-serif;
+					color: rgb(20, 170, 30);
+					margin: 17px 0 20px calc(5% - 2px);
+					padding-left: -webkit-calc(5% - 2px);
+				    padding-left: -moz-calc(5% - 2px);
+				    padding-left: -ms-calc(5% - 2px);
+					text-align: left;
+					width: 90%;
+				}
+
+				.site_logo_in_login i{
+					font-size: 2.3rem;
+				}
+
+				.site_logo_in_login span{
+					color: rgb(190, 30, 30);
+				}
+
+				form{
+					position: relative;
+					background-color: white;
+					padding: 20px 0 20px 0;
+					width: 85%;
+					margin: auto;
+					margin-top: 40px;
+					border-radius: 8px;
+					box-shadow: rgb(150, 200, 170) 0px 0px 20px 0px;
+				}
+
+				.password_section, .email_section{
+					width: 100%;
+					position: absolute;
+					top: 80px;
+				}
+
+
+				input, select{
+					display: block;
+					padding-left: 10px;
+					padding-right: 10px;
+					width: calc(90% - 20px);
+					width: -webkit-calc(90% - 20px);
+				    width: -moz-calc(90% - 20px);
+				    width: -ms-calc(90% - 20px);
+					height: 30px;
+					margin: auto;
+					border: 1px solid rgb(200, 200, 200);
+					font-size: 1.4rem;
+				}
+				input:focus{
+					background-color: rgb(220 223 220);
+				}
+
+				select{
+					margin: 0 0 auto calc(5% - 2.5px);
+					margin-left: -webkit-calc(5% - 2.5px);
+				    margin-left: -moz-calc(5% - 2.5px);
+				    margin-left: -ms-calc(5% - 2.5px);
+					width: 180px;
+				}
+
+				
+
+				.error{
+					font-size: 1.2rem;
+					color: red;
+					width: calc(90% - 10px);
+					width: -webkit-calc(90% - 10px);
+				    width: -moz-calc(90% - 10px);
+				    width: -ms-calc(90% - 10px);
+					margin: 3px auto 0 auto;
+				}
+
+				.fName, .lName, .password, .rePassword{
+					margin-top: 15px;
+				}
+
+
+				button{
+					display: block;
+					border-radius: 5px;
+					width: calc(86% + 10px + 2px);
+					width: -webkit-calc(86% + 10px + 2px);
+				    width: -moz-calc(86% + 10px + 2px);
+				    width: -ms-calc(86% + 10px + 2px);
+					margin: auto;
+					margin-top: 30px;
+					padding: 10px 0;
+					font-size: 1.4rem;
+					border: none;
+					color: white;
+					background-color: rgb(50, 160, 100);
+				}
+
+
+				.next_button{
+					width: 60px;
+					box-sizing: content-box;
+					margin-top: 35px;
+					margin-right: 5%;
+					padding: 12px 10px;
+					background-color: rgb(0, 80, 170);
+				}
+
+
+				.no_account{
+					font-size: 1.5rem;
+					text-align: center;
+					margin-top: 60px;
+				}
+
+
+
+
+				.loginButton{
+					background-color: rgb(160, 20, 0);
+					width: 60%;
+					margin-top: 10px;
+				}
+
+
+			}
+
+
+
+
+
+
+
+
+			@media screen and (min-width: 250px){
+
+				html{
+					font-size: 9px;
+				}
+
+
+
+
+
+				input, select{
+					height: 35px;
+				}
+
+
+				button{
+					padding: 11px 0;
+				}
+
+			}
+
+
+
+
+
+			@media screen and (min-width: 300px){
+
+				html{
+					font-size: 10px;
+				}
+
+
+
+
+
+				input, select{
+					height: 38px;
+				}
+
+
+				button{
+					padding: 12px 0;
+				}
+			}
+
+
+
+
+
+
+
+			@media screen and (min-width: 350px){
+
+				html{
+					font-size: 11px;
+				}
+
+				
+
+
+
+				input, select{
+					height: 50px;
+				}
+
+
+				button{
+					padding: 15px 0;
+				}
+
+
+			}
+
+
+
+
+
+
+
+
+
+			@media screen and (min-width: 500px){
+				main{
+					max-width: 500px;
+					margin: auto;
+					margin-top: 30px;
+				}
+
+
+
+				form{
+					box-shadow: 0 0 7px  0 rgb(170, 170, 170);
+					margin-top: 10px;
+				}
+
+			}
+
+
+
+
+
+
+
+
+
+
+
+
+			@media screen and (min-width: 750px){
+
+
+				.no_account{
+					color: white;
+				}
+
+
+
+			}
+
+		</style>
+
+
+		
+	</head>
+
+
+
+
+
+
+
+	<body>
+
+
+		<div class="body_overlay"></div>
+
+		
+		<main role="main">
+
+			<form>
+				<p style="font-weight: 600" class="site_logo_in_login"><span><i class="fa-solid fa-tower-cell"></i></span> Xtreme</p>
+				
+				<input autocomplete="off" required class="input email" type="number" name="phone" placeholder="Enter Phone Number">
+			
+			
+				<input required autocomplete="off" class="input password" type="password" name="password" placeholder="Create Password">
+				<div class="error password_error"></div>
+				<div class="error rePassword_error"></div>
+				<button class="signUpButton">Login</button>
+			</form>
+
+			<p class="no_account">Already have account?</p>
+			<button onclick="window.location.href='/register/none'" class="loginButton">Sign Up</button>
+
+
+			<section style="display: none;" class="alert_wrapper">
+				<i class="fa-solid fa-circle-exclamation"></i>
+				<p class="alert_p"></p>
+				<button class="alert_cancel">Okay</button>
+			</section>
+
+		</main>
+
+
+
+
+
+
+
+
+
+
+
+
+		<script type="text/javascript">
+
+
+			const form = document.querySelector("form");
+			const signUpButton = document.querySelector(".signUpButton");
+
+			const alert_p = document.querySelector(".alert_p");
+			const alert_icon = document.querySelector(".alert_icon");
+			const alert_cancel = document.querySelector(".alert_cancel");
+			const alert_wrapper = document.querySelector(".alert_wrapper");
+			const body_overlay = document.querySelector(".body_overlay");
+			const body = document.querySelector("body");
+
+
+
+
+
+			form.addEventListener("submit", async(e)=>{
+				e.preventDefault();
+
+				try{
+
+					if(signUpButton.disabled){
+
+					}else{
+						signUpButton.disabled = true;
+						signUpButton.textContent = "Loading..."
+
+						const result = await fetch("/login", {
+							headers: {"Content-Type": "application/json"},
+							method: "POST",
+							body: JSON.stringify({
+								phone: form.phone.value
+							})
+						});
+
+						const res = await result.json();
+
+						signUpButton.disabled = false;
+						signUpButton.textContent = "Login"
+
+
+						if(res.message === "successful"){
+							window.location.href = "/main";
+						}else{
+							display_alert();
+							alert_p.textContent = res.message
+						}
+					}
+				}catch(error){
+					display_alert();
+					alert_p.textContent = error.message+"... Refresh and try again";
+				}
+			});
+
+
+
+
+
+
+			const display_alert = ()=>{
+				body_overlay.style.display = "block";
+				body_overlay.style.opacity = "0.8";
+				alert_wrapper.style.display = "block";
+
+				const scrollY = window.scrollY || window.pageYOffset;
+			  	const topPosition = 100+scrollY + 'px';
+			    alert_wrapper.style.top = topPosition;
+			}
+
+
+			const closs_alert = ()=>{
+				body_overlay.style.opacity = "0";
+				body_overlay.style.display = "none";
+				alert_wrapper.style.display = "none";
+			}
+
+
+
+			body_overlay.addEventListener("click", ()=>{
+				closs_alert();
+			});
+
+
+			alert_cancel.addEventListener("click", ()=>{
+			closs_alert();
+			});
+
+
+		</script>
+
+
+	</body>
+</html>
